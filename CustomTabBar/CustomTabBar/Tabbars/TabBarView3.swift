@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct TabBarView3: View {
-    let bgColor: Color = .init(white: 0.9)
-    
+    @Binding var selectedTab: Tab
+    var onSelect: ((Tab) -> Void)? = nil
+
     var body: some View {
-        TabsLayoutView()
+        TabsLayoutView(selectedTab: $selectedTab, onSelect: onSelect)
             .padding()
             .background(
                 Capsule()
@@ -23,40 +24,44 @@ struct TabBarView3: View {
 }
 
 fileprivate struct TabsLayoutView: View {
-    @State var selectedTab: Tab = .home
-    @Namespace var namespace
-    
+    @Binding var selectedTab: Tab
+    var onSelect: ((Tab) -> Void)?
+    @Namespace private var namespace
+
     var body: some View {
         HStack {
             ForEach(Tab.allCases) { tab in
-                TabButton(tab: tab, selectedTab: $selectedTab, namespace: namespace)
+                TabButton(tab: tab, selectedTab: $selectedTab, namespace: namespace, onSelect: onSelect)
             }
         }
     }
-    
+
     private struct TabButton: View {
         let tab: Tab
         @Binding var selectedTab: Tab
         var namespace: Namespace.ID
+        var onSelect: ((Tab) -> Void)?
         @State private var selectedOffset: CGFloat = 0
         @State private var rotationAngle: CGFloat = 0
-        
+
         var body: some View {
             Button {
+                let previousTab = selectedTab
                 withAnimation(.easeInOut) {
                     HapticManager.shared.vibrateForSelection()
                     selectedTab = tab
                 }
-                
+                onSelect?(tab)
+
                 selectedOffset = -60
-                if tab < selectedTab {
+                if tab < previousTab {
                     rotationAngle += 360
                 } else {
                     rotationAngle -= 360
                 }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                     selectedOffset = 0
-                    if tab < selectedTab {
+                    if tab < previousTab {
                         rotationAngle += 720
                     } else {
                         rotationAngle -= 720
@@ -81,7 +86,7 @@ fileprivate struct TabsLayoutView: View {
                             .padding(.horizontal, selectedTab != tab ? 10 : 0)
                             .offset(y: selectedOffset)
                             .animation(.default, value: selectedOffset)
-                        
+
                         if isSelected {
                             Text(tab.title)
                                 .font(.system(size: 20, weight: .semibold, design: .rounded))
@@ -94,15 +99,16 @@ fileprivate struct TabsLayoutView: View {
             }
             .buttonStyle(.plain)
         }
-        
+
         private var isSelected: Bool {
             selectedTab == tab
         }
     }
 }
+
 struct TabBarView3_Previews: PreviewProvider {
     static var previews: some View {
-        TabBarView3()
+        TabBarView3(selectedTab: .constant(.home))
             .frame(height: 70)
             .padding(.horizontal)
     }

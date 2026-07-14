@@ -14,6 +14,7 @@
 		302813B528F9D06800328F2F /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 302813B428F9D06800328F2F /* Preview Assets.xcassets */; };
 		302813BC28F9D0FE00328F2F /* TabBarView1.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302813BB28F9D0FE00328F2F /* TabBarView1.swift */; };
 		302813BE28F9DF9900328F2F /* TabBarView2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302813BD28F9DF9900328F2F /* TabBarView2.swift */; };
+		A1B2C3D42E11A00100F00001 /* Tab.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D32E11A00100F00002 /* Tab.swift */; };
 		D01FF2C22E112FB200B8BE90 /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D01FF2C12E112FB200B8BE90 /* HapticManager.swift */; };
 /* End PBXBuildFile section */
 
@@ -26,6 +27,7 @@
 		302813B428F9D06800328F2F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		302813BB28F9D0FE00328F2F /* TabBarView1.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarView1.swift; sourceTree = "<group>"; };
 		302813BD28F9DF9900328F2F /* TabBarView2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarView2.swift; sourceTree = "<group>"; };
+		A1B2C3D32E11A00100F00002 /* Tab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tab.swift; sourceTree = "<group>"; };
 		D01FF2C12E112FB200B8BE90 /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -62,6 +64,7 @@
 				D01FF2C02E112F6300B8BE90 /* HapticManager */,
 				302813AD28F9D06300328F2F /* CustomTabBarApp.swift */,
 				302813AF28F9D06300328F2F /* ContentView.swift */,
+				A1B2C3D32E11A00100F00002 /* Tab.swift */,
 				D006ED822C37D00A00B7E388 /* Tabbars */,
 				302813B128F9D06800328F2F /* Assets.xcassets */,
 				302813B328F9D06800328F2F /* Preview Content */,
@@ -167,6 +170,7 @@
 			files = (
 				301534B028F9F18D005F7B96 /* TabBarView3.swift in Sources */,
 				302813B028F9D06300328F2F /* ContentView.swift in Sources */,
+				A1B2C3D42E11A00100F00001 /* Tab.swift in Sources */,
 				302813BE28F9DF9900328F2F /* TabBarView2.swift in Sources */,
 				302813BC28F9D0FE00328F2F /* TabBarView1.swift in Sources */,
 				D01FF2C22E112FB200B8BE90 /* HapticManager.swift in Sources */,

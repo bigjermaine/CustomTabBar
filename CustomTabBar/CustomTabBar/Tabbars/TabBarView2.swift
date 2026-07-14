@@ -8,20 +8,21 @@
 import SwiftUI
 
 struct TabBarView2: View {
-    let bgColor: Color = .init(white: 0.9)
-    
+    @Binding var selectedTab: Tab
+    var onSelect: ((Tab) -> Void)? = nil
+
     var body: some View {
         ZStack {
             backgroundView
-            
-            TabsLayoutView()
+
+            TabsLayoutView(selectedTab: $selectedTab, onSelect: onSelect)
                 .frame(height: 90, alignment: .center)
                 .clipped()
         }
         .frame(height: 90, alignment: .center)
         .padding(.horizontal, 30)
     }
-    
+
     @ViewBuilder private var backgroundView: some View {
         LinearGradient(colors: [.init(white: 0.9), .white], startPoint: .top, endPoint: .bottom)
             .mask {
@@ -34,49 +35,54 @@ struct TabBarView2: View {
 }
 
 fileprivate struct TabsLayoutView: View {
-    @State var selectedTab: Tab = .home
-    @Namespace var namespace
-    
+    @Binding var selectedTab: Tab
+    var onSelect: ((Tab) -> Void)?
+    @Namespace private var namespace
+
     var body: some View {
         HStack {
             Spacer(minLength: 0)
-            
+
             ForEach(Tab.allCases) { tab in
-                TabButton(tab: tab, selectedTab: $selectedTab, namespace: namespace)
+                TabButton(tab: tab, selectedTab: $selectedTab, namespace: namespace, onSelect: onSelect)
                     .frame(width: 55, height: 55, alignment: .center)
-                
+
                 Spacer(minLength: 0)
             }
         }
     }
-    
+
     private struct TabButton: View {
         let tab: Tab
         @Binding var selectedTab: Tab
         var namespace: Namespace.ID
-        
+        var onSelect: ((Tab) -> Void)?
+
         var body: some View {
             Button {
                 HapticManager.shared.vibrateForSelection()
                 withAnimation(.spring(response: 0.6, dampingFraction: 0.6, blendDuration: 0.6)) {
                     selectedTab = tab
                 }
+                onSelect?(tab)
             } label: {
                 ZStack {
                     if isSelected {
                         RoundedRectangle(cornerRadius: 13, style: .continuous)
-                            .fill(
-                                Color.white
-                            )
-                            .overlay(content: {
-                                LinearGradient(colors: [.white.opacity(0.0001), tab.color.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                                    .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
-                            })
+                            .fill(Color.white)
+                            .overlay {
+                                LinearGradient(
+                                    colors: [.white.opacity(0.0001), tab.color.opacity(0.8)],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                                .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                            }
                             .shadow(color: .white, radius: 10, x: -7, y: -7)
                             .shadow(color: tab.color.opacity(0.7), radius: 10, x: 8, y: 8)
                             .matchedGeometryEffect(id: "Selected Tab", in: namespace)
                     }
-                    
+
                     Image(systemName: tab.icon)
                         .font(.system(size: 20, weight: .semibold, design: .rounded))
                         .foregroundColor(isSelected ? tab.color : .gray)
@@ -85,7 +91,7 @@ fileprivate struct TabsLayoutView: View {
                 }
             }
         }
-        
+
         private var isSelected: Bool {
             selectedTab == tab
         }
@@ -94,6 +100,7 @@ fileprivate struct TabsLayoutView: View {
 
 struct TabBarView2_Previews: PreviewProvider {
     static var previews: some View {
-        TabBarView2()
+        TabBarView2(selectedTab: .constant(.home))
+            .background(Color(white: 0.9))
     }
 }
